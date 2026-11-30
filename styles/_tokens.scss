@@ -1,0 +1,108 @@
+@use "sass:color";
+
+$clay: #b49082;
+$sky: #63adf2;
+$mist: #a7cced;
+$ink: #304d6d;
+$sand: #e5be9e;
+$paper: #fff;
+$deep-ink: color.mix($ink, #000, 55%);
+$background: color.mix($sand, $paper, 9%);
+$muted: color.mix($ink, $paper, 88%);
+$border: color.change($ink, $alpha: 0.14);
+$font-family: "Manrope Variable", "Avenir Next", "Segoe UI", sans-serif;
+
+$space-xs: 0.5rem;
+$space-sm: 0.75rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+$space-2xl: 3rem;
+$radius-control: 1rem;
+$radius-card: 1.5rem;
+$radius-panel: 2rem;
+$radius-pill: 999px;
+$content-width: 1160px;
+$mobile: 640px;
+$tablet: 1024px;
+$shadow: 0 12px 36px color.change($ink, $alpha: 0.07);
+$shadow-hover: 0 18px 40px color.change($ink, $alpha: 0.13);
+
+@function tint($value, $weight) {
+  @return color.mix($value, $paper, $weight);
+}
+
+$blue-scale: (
+  1: tint($mist, 8%),
+  2: tint($mist, 14%),
+  3: tint($mist, 30%),
+  4: tint($mist, 48%),
+  5: tint($mist, 65%),
+  6: $mist,
+  7: tint($sky, 70%),
+  8: tint($sky, 85%),
+  9: $sky,
+  10: tint($sky, 85%),
+  11: $ink,
+  12: $deep-ink,
+);
+$gray-scale: (
+  1: $background,
+  2: tint($sand, 12%),
+  3: tint($ink, 5%),
+  4: tint($ink, 8%),
+  5: tint($ink, 12%),
+  6: tint($ink, 18%),
+  7: tint($ink, 28%),
+  8: tint($ink, 40%),
+  9: tint($ink, 65%),
+  10: tint($ink, 75%),
+  11: $muted,
+  12: $ink,
+);
+$bronze-scale: (
+  1: tint($sand, 8%),
+  2: tint($sand, 15%),
+  3: tint($sand, 35%),
+  4: tint($sand, 50%),
+  5: tint($sand, 65%),
+  6: $sand,
+  7: tint($clay, 60%),
+  8: tint($clay, 80%),
+  9: $clay,
+  10: tint($clay, 85%),
+  11: $deep-ink,
+  12: $deep-ink,
+);
+
+@mixin radix-scale($name, $scale, $base, $contrast) {
+  @each $step, $value in $scale {
+    --#{$name}-#{$step}: #{$value};
+    --#{$name}-a#{$step}: #{color.change(
+        if(sass($step >= 11): $value; else: $base),
+        $alpha: if(sass($step >= 9): 0.95; else: $step * 0.055)
+      )};
+  }
+  --#{$name}-contrast: #{$contrast};
+  --#{$name}-surface: #{color.change($paper, $alpha: 0.9)};
+  --#{$name}-indicator: #{$base};
+  --#{$name}-track: #{$base};
+}
+
+@mixin panel($fill: $paper) {
+  background: $fill;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow;
+}
+
+@mixin focus-ring {
+  outline: 3px solid $ink;
+  outline-offset: 4px;
+}
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}

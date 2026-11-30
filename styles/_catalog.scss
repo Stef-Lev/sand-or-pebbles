@@ -1,0 +1,133 @@
+@use "tokens" as *;
+
+.catalog-filters {
+  @include panel;
+  padding: $space-lg;
+  margin-bottom: $space-xl;
+  > p {
+    font-size: 0.85rem;
+    color: $muted;
+  }
+}
+
+.catalog-filter-fields,
+.coordinate-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-md;
+  label {
+    display: grid;
+    gap: $space-xs;
+  }
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.catalog-filter-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  align-content: start;
+  gap: $space-xs;
+}
+
+.catalog-select-trigger {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.facility-picker {
+  border: 0;
+  padding: 0;
+  margin: $space-lg 0;
+  legend {
+    font-weight: 600;
+    margin-bottom: $space-sm;
+  }
+}
+
+.facility-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm $space-lg;
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
+    font-size: 0.9rem;
+  }
+  input {
+    accent-color: $ink;
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.beach-form fieldset.facility-picker {
+  margin: $space-lg 0;
+}
+.beach-form .facility-options label {
+  display: inline-flex;
+  margin: 0;
+  font-weight: 400;
+}
+.beach-form fieldset.coordinate-fields {
+  margin-top: $space-lg;
+}
+.beach-form .coordinate-fields label {
+  display: grid;
+  margin: 0;
+}
+
+.facility-tags {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  gap: 0.4rem;
+  li {
+    border-radius: $radius-pill;
+    padding: 0.25rem 0.6rem;
+    background: tint($mist, 25%);
+    font-size: 0.75rem;
+  }
+}
+
+.catalog-button {
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  background: tint($mist, 30%);
+  color: $deep-ink;
+  padding: $space-sm $space-md;
+  cursor: pointer;
+  font: inherit;
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-md;
+  margin: $space-xl 0;
+}
+.catalog-map-section {
+  margin: $space-xl 0;
+  > p {
+    color: $muted;
+  }
+}
+.catalog-map {
+  height: 400px;
+  width: 100%;
+  border-radius: $radius-card;
+  z-index: 0;
+}
+.community-rating {
+  font-size: 0.85rem;
+  font-weight: 600;
+}

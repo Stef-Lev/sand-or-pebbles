@@ -1,0 +1,11 @@
+@use "tokens" as t;
+
+.account-settings {
+  display: grid;
+  gap: t.$space-md;
+
+  a {
+    width: fit-content;
+    text-underline-offset: 0.2em;
+  }
+}

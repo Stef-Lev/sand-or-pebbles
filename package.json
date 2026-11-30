@@ -1,0 +1,45 @@
+{
+  "name": "sand-or-pebbles",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "dev:demo": "DEV_DEMO_MODE=true next dev --hostname localhost",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/*.test.mjs",
+    "test:integration": "node --test tests/auth.integration.mjs",
+    "fix": "prettier --write app styles components lib tests messages i18n next.config.mjs package.json README.md"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
+    "@better-auth/mongo-adapter": "1.7.29",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@radix-ui/react-slider": "^1.6.1",
+    "@radix-ui/themes": "^3.3.0",
+    "better-auth": "1.7.29",
+    "mongoose": "^9.13.1",
+    "leaflet": "^1.9.4",
+    "react-leaflet": "^5.0.0",
+    "nodemailer": "^10.6.2",
+    "next": "16.4.6",
+    "next-intl": "^4.16.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.108.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "@swc/core@1.16.22": true
+  }
+}

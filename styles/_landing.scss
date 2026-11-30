@@ -1,0 +1,214 @@
+@use "sass:color";
+@use "tokens" as t;
+
+.landing {
+  .landing-hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding-block: t.$space-md t.$space-2xl;
+  }
+
+  .landing-copy h1 {
+    margin: 0;
+    max-width: 12ch;
+    font-size: clamp(2.625rem, 5.5vw, 4.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    color: t.$deep-ink;
+
+    span {
+      background: linear-gradient(transparent 65%, t.tint(t.$mist, 60%) 65%);
+    }
+  }
+
+  .landing-description {
+    max-width: 44ch;
+    margin: t.$space-lg 0 t.$space-xl;
+    color: t.$muted;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  .landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: t.$space-sm;
+  }
+
+  .landing-primary {
+    background: t.$ink;
+    color: t.$paper;
+    &:hover {
+      background: t.$deep-ink;
+    }
+  }
+
+  .landing-browse {
+    margin-top: t.$space-lg;
+    font-size: 0.875rem;
+    color: t.$muted;
+    a {
+      color: t.$ink;
+      font-weight: 700;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .landing-visual {
+    @include t.panel;
+    min-width: 0;
+    margin: 0;
+    padding: t.$space-sm;
+    border-radius: t.$radius-panel;
+    transform: rotate(2deg);
+    figcaption {
+      padding: t.$space-md t.$space-sm t.$space-xs;
+      font-size: 0.8125rem;
+      color: t.$muted;
+    }
+  }
+
+  .landing-art {
+    position: relative;
+    overflow: hidden;
+    border-radius: t.$radius-card;
+    background: t.$mist;
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .landing-art-label {
+    position: absolute;
+    top: t.$space-lg;
+    left: t.$space-lg;
+    padding: t.$space-xs t.$space-sm;
+    border-radius: t.$radius-pill;
+    background: color.change(t.$paper, $alpha: 0.9);
+    color: t.$ink;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .landing-features {
+    margin-block: t.$space-2xl;
+  }
+  .landing-section-heading {
+    max-width: 36rem;
+    margin-bottom: t.$space-lg;
+    h2 {
+      font-size: clamp(1.625rem, 3.5vw, 2.25rem);
+      line-height: 1.25;
+    }
+  }
+
+  .landing-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: t.$space-lg;
+    article {
+      @include t.panel(t.tint(t.$mist, 20%));
+      padding: t.$space-lg;
+      box-shadow: none;
+      &:nth-child(2) {
+        background: t.tint(t.$sand, 25%);
+      }
+      &:nth-child(3) {
+        background: t.tint(t.$clay, 15%);
+      }
+    }
+    h3 {
+      margin: t.$space-md 0 t.$space-sm;
+      line-height: 1.35;
+    }
+    p {
+      margin: 0;
+      color: t.$muted;
+      font-size: 0.875rem;
+      line-height: 1.8;
+    }
+  }
+
+  .landing-feature-number {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: t.$paper;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+
+  .landing-invite {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: t.$space-lg;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: t.$radius-panel;
+    background: t.$ink;
+    color: t.$paper;
+    h2 {
+      max-width: 30ch;
+      line-height: 1.3;
+    }
+    .eyebrow {
+      color: t.$mist;
+    }
+    a:focus-visible {
+      outline-color: t.$mist;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .landing-hero {
+      grid-template-columns: 1fr;
+    }
+    .landing-copy h1 {
+      max-width: 16ch;
+    }
+    .landing-visual {
+      max-width: 560px;
+      width: 100%;
+      justify-self: center;
+    }
+    .landing-feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @include t.mobile {
+    .landing-hero {
+      gap: t.$space-xl;
+      padding-top: 0;
+    }
+    .landing-visual {
+      transform: none;
+      border-radius: t.$radius-card;
+    }
+    .landing-description {
+      font-size: 1rem;
+    }
+    .landing-actions a {
+      flex: 1 1 auto;
+    }
+    .landing-art-label {
+      top: t.$space-md;
+      left: t.$space-md;
+    }
+    .landing-features {
+      margin-block: t.$space-xl;
+    }
+    .landing-invite {
+      border-radius: t.$radius-card;
+    }
+  }
+}
